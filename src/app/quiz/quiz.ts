@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { QuizQuestion } from './components/quiz-question/quiz-question';
+import { QuizService } from './services/quiz.service';
 
 @Component({
   selector: 'app-quiz',
@@ -8,5 +9,7 @@ import { QuizQuestion } from './components/quiz-question/quiz-question';
   styleUrl: './quiz.css',
 })
 export class Quiz {
+
+  quizService = inject(QuizService);
 
 }

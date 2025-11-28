@@ -1,5 +1,5 @@
 <div>
-  <div class="question">This is the title of the first question</div>
+  <div class="question">{{ QuizService.currentQuestion().question }}</div>
   <div class="answers">
     <app-quiz-answer />
     <app-quiz-answer />
@@ -7,3 +7,14 @@
     <app-quiz-answer />
   </div>
 </div>
+
+
+<!-- <p>Local variable problems</p>
+{{name}}    
+{{message}}
+
+<p>Singal solution</p>
+{{singleName()}}    
+{{singleMessage()}}
+
+<button (click)="setName()">update</button> -->

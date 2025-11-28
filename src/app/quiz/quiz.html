@@ -1,1 +1,29 @@
-<app-quiz-question />
+
+<div class="quiz">
+
+    @if(quizService.showResults()) {
+       <div class="results">
+      <div class="congratulations">Congratulations!</div>
+      <div class="results-info">
+        <div>You have completed the quiz.</div>
+        <div>You've got 999 of {{ quizService.questions().length }} right.</div>
+      </div>
+      <div class="next-button" (click)="quizService.restartQuiz()">Restart</div>
+    </div>
+    }
+
+
+  <!-- Question Section -->
+   @if(!quizService.showResults()) {
+  <div class="question-section">
+    <div class="score">
+      Question {{ quizService.currentQuestionIndex() + 1 }} / {{ quizService.questions().length }}
+    </div>
+    <app-quiz-question />
+    <div class="next-button" (click)="quizService.goToNextQuestion()">Next Question</div>
+  </div>    
+}
+
+</div>
+
+
